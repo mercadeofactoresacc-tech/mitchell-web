@@ -39,9 +39,9 @@ export default defineConfig({
     structure: (S) =>
       S.list().title('Qué quieres cambiar').items([
 
-        S.listItem().title('1. Lo primero que se ve').id('inicio')
+        S.listItem().title('1. Portada, historia y misión').id('inicio')
           .child(S.document().schemaType('inicio').documentId('inicio')
-                  .title('Lo primero que se ve')
+                  .title('Portada, historia y misión')
                   .views([S.view.form().title('Editar')])),
 
         S.listItem().title('2. Productos y sus fotos').id('productos')

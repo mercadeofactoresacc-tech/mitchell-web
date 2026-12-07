@@ -36,8 +36,8 @@ def traer():
         '*[_type=="producto"]|order(orden asc){nombre,"slug":slug.current,grupo,orden,'
         'descripcion,minimo,entrega,ficha[]{campo,valor},"fotos":fotos[].asset._ref}')
     empresa   = consultar('*[_id=="empresa"][0]') or {}
-    inicio    = consultar('*[_id=="inicio"][0]{titular,subtitulo,cifras[]{numero,texto},'
-                          '"hero":imagenHero.asset._ref}') or {}
+    inicio    = consultar('*[_id=="inicio"][0]{tituloPortada,tituloDestacado,textoPortada,quienesTitulo,'
+                          'quienesTexto,historia[]{titulo,texto},mision,vision,valores}') or {}
     preguntas = consultar('*[_type=="pregunta"]|order(orden asc){pregunta,respuesta}')
     return productos, empresa, inicio, preguntas
 
@@ -85,7 +85,7 @@ def main():
     salida = {
         "productos": datos,
         "empresa": empresa,
-        "inicio": {**inicio, "heroUrl": cdn(inicio.get("hero"), 1400) if inicio.get("hero") else None},
+        "inicio": inicio,
         "preguntas": preguntas,
         "catalogo": [(p["slug"], p.get("grupo") or "", p["nombre"]) for p in productos],
     }
@@ -95,7 +95,7 @@ def main():
     print(f"  guardado en {os.path.relpath(destino, RAIZ)}")
     con_foto = sum(1 for d in datos.values() if d["cdn"])
     print(f"  productos con foto: {con_foto}/{len(datos)}")
-    print(f"  empresa: {'sí' if empresa else 'NO'} · inicio: {'sí' if inicio.get('titular') else 'NO'}")
+    print(f"  empresa: {'sí' if empresa else 'NO'} · inicio: {'sí' if inicio.get('tituloPortada') else 'NO'}")
     return salida
 
 if __name__ == "__main__":

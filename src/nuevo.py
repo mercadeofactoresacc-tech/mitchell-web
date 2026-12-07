@@ -78,6 +78,16 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
         v = v.strip() if isinstance(v, str) else v
         return v or respaldo
 
+    def ini(campo, respaldo=""):
+        v = INI.get(campo)
+        v = v.strip() if isinstance(v, str) else v
+        return v or respaldo
+
+    HISTORIA = [t for t in (INI.get("historia") or []) if (t.get("titulo") or "").strip()] or [
+        {"titulo": "Empezamos con el fotograbado", "texto": "Nos posicionamos fabricando clisés en magnesio para el sector publicitario y de manufactura."},
+        {"titulo": "Crecimos hacia la marquilla", "texto": "Sumamos marquillas en nylon, códigos de barra y stickers para la industria textil, marroquinera y de calzado."},
+        {"titulo": "Hoy fabricamos en PVC también", "texto": "Apliques, capelladas y accesorios en plastisol, con relieves de alta precisión."}]
+
     # ── Datos de la empresa (del panel) ──
     wa_num = "".join(c for c in e("whatsapp", "573123794395") if c.isdigit())
     if len(wa_num) == 10: wa_num = "57" + wa_num
@@ -195,28 +205,28 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
 
     # ── Secciones reutilizables ──
     def sec_nosotros():
+        hitos = "".join(f'<div><b>{esc(t.get("titulo"))}</b><span>{esc(t.get("texto"))}</span></div>' for t in HISTORIA)
         return f'''<section id="nosotros" class="about"><div class="wrap about-grid">
   <div class="about-photos">{img_tag("clises-en-fotograbado", 0, 700, "Clisé en magnesio")}{img_tag("marquillas-3d", 3, 700, "Marquillas 3D")}</div>
   <div>
     <span class="eyebrow">Quiénes somos</span>
-    <h2>Una fábrica que convierte tu marca en objeto.</h2>
-    <p class="lead">Somos {esc(razon)}. Nuestro propósito es convertir nuestros productos en soluciones para nuestros clientes, con calidad y cumplimiento.</p>
-    <div class="timeline">
-      <div><b>Empezamos con el fotograbado</b><span>Nos posicionamos fabricando clisés en magnesio para el sector publicitario y de manufactura.</span></div>
-      <div><b>Crecimos hacia la marquilla</b><span>Sumamos marquillas en nylon, códigos de barra y stickers para la industria textil, marroquinera y de calzado.</span></div>
-      <div><b>Hoy fabricamos en PVC también</b><span>Apliques, capelladas y accesorios en plastisol, con relieves de alta precisión.</span></div>
-    </div>
+    <h2>{esc(ini("quienesTitulo", "Una fábrica que convierte tu marca en objeto."))}</h2>
+    <p class="lead">{esc(ini("quienesTexto", f"Somos {razon}. Nuestro propósito es convertir nuestros productos en soluciones para nuestros clientes, con calidad y cumplimiento."))}</p>
+    <div class="timeline">{hitos}</div>
   </div>
 </div></section>'''
 
     def sec_pilares():
-        return '''<section class="pillars"><div class="wrap">
+        mi = ini("mision", "Dar un buen servicio y un acabado fino y excelente en todo lo que fabricamos, para que cada pieza cumpla con lo que prometió desde el primer uso.")
+        vi = ini("vision", "Ser una de las mejores empresas de fotograbado, accesorios en PVC y manufactura para el sector textil y marroquinero.")
+        va = ini("valores", "Transparencia y honestidad. Si el lote sale malo lo reponemos, y si algo cambia en la producción te escribimos antes de que preguntes.")
+        return f'''<section class="pillars"><div class="wrap">
   <span class="eyebrow" style="color:#ff7a70">Lo que nos mueve</span>
   <h2>Misión, visión y lo que no negociamos.</h2>
   <div class="pil-grid">
-    <div class="pil"><div class="n">01</div><h3>Misión</h3><p>Dar un buen servicio y un acabado fino y excelente en todo lo que fabricamos, para que cada pieza cumpla con lo que prometió desde el primer uso.</p></div>
-    <div class="pil"><div class="n">02</div><h3>Visión</h3><p>Ser una de las mejores empresas de fotograbado, accesorios en PVC y manufactura para el sector textil y marroquinero.</p></div>
-    <div class="pil"><div class="n">03</div><h3>Valores</h3><p>Transparencia y honestidad. Si el lote sale malo lo reponemos, y si algo cambia en la producción te escribimos antes de que preguntes.</p></div>
+    <div class="pil"><div class="n">01</div><h3>Misión</h3><p>{esc(mi)}</p></div>
+    <div class="pil"><div class="n">02</div><h3>Visión</h3><p>{esc(vi)}</p></div>
+    <div class="pil"><div class="n">03</div><h3>Valores</h3><p>{esc(va)}</p></div>
   </div>
 </div></section>'''
 
@@ -301,8 +311,8 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
 <section class="hero"><div class="wrap hero-grid">
   <div>
     <span class="eyebrow" style="color:#ff7a70">Fábrica en el Restrepo · Bogotá</span>
-    <h1>Marquillas, clisés y apliques <em>con el sello de tu marca.</em></h1>
-    <p>Más de {esc(str(anios))} años fabricando la identidad de las marcas de ropa, calzado y marroquinería del país. La planta es nuestra, y tú apruebas la muestra antes de producir.</p>
+    <h1>{esc(ini("tituloPortada", "Marquillas, clisés y apliques"))} <em>{esc(ini("tituloDestacado", "con el sello de tu marca."))}</em></h1>
+    <p>{esc(ini("textoPortada", f"Más de {anios} años fabricando la identidad de las marcas de ropa, calzado y marroquinería del país. La planta es nuestra, y tú apruebas la muestra antes de producir."))}</p>
     <div class="ctas"><a class="btn btn-red" href="{wa('Hola, quiero cotizar.')}" target="_blank" rel="noopener">Cotizar por WhatsApp</a><a class="btn btn-line" href="#productos">Ver productos</a></div>
     <div class="trust"><div><b>+{esc(str(anios))}</b>años en Bogotá</div><div><b>+10.000</b>marcas atendidas</div><div><b>{len(CAT)}</b>líneas de producto</div></div>
   </div>
