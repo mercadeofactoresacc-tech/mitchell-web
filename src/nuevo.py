@@ -136,7 +136,7 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
             f'<span>{esc(c["name"])}<small>{esc(c["desc"].split(".")[0].split(" para ")[0][:34])}</small></span></a>'
             for k, c in cats.items())
         return f'''<header class="top" data-solid="{solido}"><div class="wrap nav">
-<a class="logo" href="{BASE}/" aria-label="Inicio"><div><small>{esc(logo1)}</small><b>{esc(logo2)}</b></div></a>
+<a class="logo" href="{BASE}/" aria-label="Inicio"><div><b>{esc(logo2)}</b><small>{esc(logo1)}</small></div></a>
 <button class="burger" aria-label="Menú">☰</button>
 <nav class="menu" aria-label="Principal">
   <div class="has-sub"><a href="{BASE}/productos/" tabindex="0">Productos</a><div class="sub">{items}</div></div>
@@ -166,7 +166,7 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
 <link rel="icon" type="image/png" sizes="16x16" href="{BASE}/marca/favicon-16.png">
 <link rel="apple-touch-icon" href="{BASE}/marca/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/css/mitchell.css"></head><body>
 {cabecera(solido)}
 <main>
