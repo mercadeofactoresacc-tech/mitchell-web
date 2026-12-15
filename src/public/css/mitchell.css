@@ -250,3 +250,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 footer a:hover{color:#fff}
 @media(max-width:60rem){.rels{grid-template-columns:1fr 1fr}}
 @media(max-width:36rem){.rels{grid-template-columns:1fr}}
+
+/* ---------- mascota ---------- */
+.pillars .wrap{position:relative}
+.mascota{position:absolute;right:var(--gutter);top:-3.2rem;width:min(15rem,30vw);z-index:0;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45));pointer-events:none}
+@media(max-width:60rem){.mascota{position:static;display:block;width:11rem;margin:0 0 1rem auto}}
+.pillars h2{max-width:56%}
+.pillars .pil-grid{margin-top:4.2rem;position:relative;z-index:1}
+@media(max-width:60rem){.pillars h2{max-width:none}.pillars .pil-grid{margin-top:2rem}}

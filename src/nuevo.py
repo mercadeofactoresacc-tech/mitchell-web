@@ -221,7 +221,8 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
         vi = ini("vision", "Ser una de las mejores empresas de fotograbado, accesorios en PVC y manufactura para el sector textil y marroquinero.")
         va = ini("valores", "Transparencia y honestidad. Si el lote sale malo lo reponemos, y si algo cambia en la producción te escribimos antes de que preguntes.")
         return f'''<section class="pillars"><div class="wrap">
-  <span class="eyebrow" style="color:#ff7a70">Lo que nos mueve</span>
+  <img class="mascota" src="{BASE}/marca/mascota.png" alt="Mascota de Mitchell: una letra M azul con gorra y tenis" width="700" height="700" loading="lazy">
+  <span class="eyebrow" style="color:#5B9CF0">Lo que nos mueve</span>
   <h2>Misión, visión y lo que no negociamos.</h2>
   <div class="pil-grid">
     <div class="pil"><div class="n">01</div><h3>Misión</h3><p>{esc(mi)}</p></div>
@@ -259,7 +260,7 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
         hor = esc(horario).replace(" - ", "<br>")
         return f'''<section id="contacto" class="contact"><div class="wrap contact-grid">
   <div>
-    <span class="eyebrow" style="color:#ff7a70">Contáctenos</span>
+    <span class="eyebrow" style="color:#5B9CF0">Contáctenos</span>
     <h2>Mándanos el arte y te cotizamos.</h2>
     <div class="info">
       <div><i>📍</i><span><b>Planta</b>{esc(direccion).replace(chr(10), "<br>")}</span></div>
@@ -310,7 +311,7 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
     portada = f'''
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <span class="eyebrow" style="color:#ff7a70">Fábrica en el Restrepo · Bogotá</span>
+    <span class="eyebrow" style="color:#5B9CF0">Fábrica en el Restrepo · Bogotá</span>
     <h1>{esc(ini("tituloPortada", "Marquillas, clisés y apliques"))} <em>{esc(ini("tituloDestacado", "con el sello de tu marca."))}</em></h1>
     <p>{esc(ini("textoPortada", f"Más de {anios} años fabricando la identidad de las marcas de ropa, calzado y marroquinería del país. La planta es nuestra, y tú apruebas la muestra antes de producir."))}</p>
     <div class="ctas"><a class="btn btn-red" href="{wa('Hola, quiero cotizar.')}" target="_blank" rel="noopener">Cotizar por WhatsApp</a><a class="btn btn-line" href="#productos">Ver productos</a></div>
