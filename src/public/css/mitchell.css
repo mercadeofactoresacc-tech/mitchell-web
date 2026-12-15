@@ -156,7 +156,7 @@ header.top.solid{background:rgba(27,30,35,.92);backdrop-filter:blur(14px);box-sh
 
 footer{background:#121418;color:#8e97b3;padding:2.4rem 0;font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.fab{position:fixed;left:.8rem;bottom:.4rem;z-index:60;display:flex;flex-direction:row-reverse;align-items:flex-end;color:#06260f;font-weight:700}
+.fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:60;background:var(--wa);color:#06260f;font-weight:700;border-radius:999px;padding:.9rem 1.3rem;box-shadow:0 14px 40px -10px rgba(37,211,102,.7);display:flex;gap:.5rem;align-items:center}
 
 /* ---------- product page ---------- */
 .pp-hero{background:var(--fondo) center/cover,var(--navy);color:#fff;padding:9rem 0 4rem}
@@ -265,11 +265,32 @@ footer a:hover{color:#fff}
 @media(max-width:75rem){.mascota-h{display:none}}
 @media(max-width:60rem){.mascota-c{width:6.5rem;top:-4.6rem}}
 
-/* ---------- mascota como botón de WhatsApp ---------- */
+/* ---------- mascota (izquierda) y botón Cotizar (derecha) ---------- */
+.fab-m-link{position:fixed;left:.8rem;bottom:.4rem;z-index:60;display:block}
 .fab-m{width:6.6rem;height:auto;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5));transform-origin:50% 100%;animation:salto 3.2s ease-in-out infinite;transition:transform .3s var(--ease)}
-.fab:hover .fab-m{animation:none;transform:scale(1.1) rotate(-4deg)}
-.fab-txt{display:flex;align-items:center;gap:.45rem;background:var(--wa);color:#06260f;border-radius:999px;padding:.7rem 1.1rem;margin:0 0 1.6rem -1.6rem;position:relative;z-index:1;box-shadow:0 14px 34px -10px rgba(37,211,102,.75);font-size:.92rem;white-space:nowrap}
-.fab-txt::after{content:"";position:absolute;left:-.35rem;bottom:.5rem;width:.9rem;height:.9rem;background:var(--wa);transform:rotate(45deg);border-radius:.15rem;z-index:-1}
-@keyframes salto{0%,86%,100%{transform:translateY(0)}92%{transform:translateY(-.7rem) rotate(-3deg)}96%{transform:translateY(0)}}
-@media(max-width:36rem){.fab-m{width:5rem}.fab-txt{font-size:.8rem;padding:.55rem .85rem;margin:0 0 1.2rem -1.2rem}.fab-txt span{display:inline}}
+.fab-m-link:hover .fab-m{animation:none;transform:scale(1.1) rotate(4deg)}
+@keyframes salto{0%,86%,100%{transform:translateY(0)}92%{transform:translateY(-.7rem) rotate(3deg)}96%{transform:translateY(0)}}
+@media(max-width:36rem){.fab-m{width:5rem}.fab span{display:none}}
 @media(prefers-reduced-motion:reduce){.fab-m{animation:none}}
+
+/* ---------- tema oscuro en toda la página ---------- */
+:root{--cream:transparent;--paper:rgba(255,255,255,.055);--ink:#F2F4F7;--ink-2:#C3C9D6;--ink-3:#9AA2B2;--line:rgba(255,255,255,.13)}
+body{background:var(--navy);color:var(--ink)}
+section{background:var(--fondo) center/cover,var(--navy)}
+.stats{background:#22252b;border-bottom:1px solid var(--line)}
+.cats,.gal{background:var(--fondo) center/cover,var(--navy)}
+.sub{background:#2A2D33;color:var(--ink)}
+.sub a:hover{background:rgba(255,255,255,.07)}
+.step em,.masonry figure,.sub .th{background:rgba(255,255,255,.1)}
+.step em{color:#fff}
+.spec,.uses span,.rel,.faq details{background:rgba(255,255,255,.06)}
+.spec td{color:var(--ink)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-dark{background:#fff;color:var(--navy)}
+.aud.dark{background:rgba(255,255,255,.09)}
+.timeline div::before{box-shadow:0 0 0 5px #2a2d33}
+.cat::after{background:linear-gradient(180deg,rgba(27,30,35,0) 35%,rgba(27,30,35,.92))}
+.eyebrow{color:var(--blue-l)}
+.pil .n,.step::before{color:var(--blue-l)}
+.stat b{color:var(--blue-l)}
+.pp-main{align-items:start}

@@ -150,7 +150,8 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
         ident = f"© {datetime.date.today().year} {esc(razon)}" + (f" · NIT {esc(nit)}" if nit else "")
         return f'''<footer><div class="wrap"><span>{ident}</span>
 <span>{esc(direccion).replace(chr(10), " · ")}</span><span><a href="{BASE}/contacto/">Contacto</a></span></div></footer>
-<a class="fab" href="{wa('Hola, quiero cotizar.')}" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp"><span class="fab-txt">{ICONO_WA}<span>Cotizar por WhatsApp</span></span><img class="fab-m" src="{BASE}/marca/mascota.png" alt="" aria-hidden="true" width="700" height="700"></a>
+<a class="fab-m-link" href="{wa('Hola, quiero cotizar.')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><img class="fab-m" src="{BASE}/marca/mascota.png" alt="" aria-hidden="true" width="700" height="700"></a>
+<a class="fab" href="{wa('Hola, quiero cotizar.')}" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">{ICONO_WA}<span>Cotizar por WhatsApp</span></a>
 <script src="{BASE}/js/mitchell.js" defer></script>'''
 
     def documento(titulo, desc, canonical, cuerpo, solido="0", og=""):
