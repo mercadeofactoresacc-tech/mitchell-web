@@ -266,7 +266,8 @@ footer a:hover{color:#fff}
 @media(max-width:60rem){.mascota-c{width:6.5rem;top:-4.6rem}}
 
 /* ---------- mascota (izquierda) y botón Cotizar (derecha) ---------- */
-.fab-m-link{position:fixed;left:.8rem;bottom:.4rem;z-index:60;display:block}
+.mascota-fab{position:fixed;left:.8rem;bottom:.4rem;z-index:60}
+.fab-m-link{display:block;background:none;border:0;padding:0;cursor:pointer}
 .fab-m{width:6.6rem;height:auto;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5));transform-origin:50% 100%;animation:salto 3.2s ease-in-out infinite;transition:transform .3s var(--ease)}
 .fab-m-link:hover .fab-m{animation:none;transform:scale(1.1) rotate(4deg)}
 @keyframes salto{0%,86%,100%{transform:translateY(0)}92%{transform:translateY(-.7rem) rotate(3deg)}96%{transform:translateY(0)}}
@@ -294,3 +295,12 @@ section{background:var(--fondo) center/cover,var(--navy)}
 .pil .n,.step::before{color:var(--blue-l)}
 .stat b{color:var(--blue-l)}
 .pp-main{align-items:start}
+
+/* ---------- globo de la mascota (solo texto, no enlaza a WhatsApp) ---------- */
+.mascota-globo{position:absolute;left:4.2rem;bottom:6rem;width:15rem;background:#fff;color:var(--navy);border-radius:1rem 1rem 1rem .25rem;padding:.9rem 1.7rem .9rem 1rem;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);font-size:.88rem;line-height:1.35;animation:globo .35s var(--ease)}
+.mascota-globo[hidden]{display:none}
+.mascota-globo b{display:block;font-family:var(--serif);font-size:1.05rem;color:var(--blue);margin-bottom:.15rem}
+.mascota-globo span{color:#3A3E45}
+.mg-x{position:absolute;top:.3rem;right:.45rem;background:none;border:0;font-size:1.2rem;line-height:1;cursor:pointer;color:#6b7280}
+@keyframes globo{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:36rem){.mascota-globo{width:12.5rem;left:2.6rem;bottom:5rem}}

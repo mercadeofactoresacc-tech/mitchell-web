@@ -150,7 +150,7 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
         ident = f"© {datetime.date.today().year} {esc(razon)}" + (f" · NIT {esc(nit)}" if nit else "")
         return f'''<footer><div class="wrap"><span>{ident}</span>
 <span>{esc(direccion).replace(chr(10), " · ")}</span><span><a href="{BASE}/contacto/">Contacto</a></span></div></footer>
-<a class="fab-m-link" href="{wa('Hola, quiero cotizar.')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><img class="fab-m" src="{BASE}/marca/mascota.png" alt="" aria-hidden="true" width="700" height="700"></a>
+<div class="mascota-fab"><div class="mascota-globo" id="mascota-globo" role="status" aria-live="polite" hidden><button type="button" class="mg-x" aria-label="Cerrar">×</button><b>¡Cotiza ya!</b><span>Habla con uno de nuestros asesores con el botón verde.</span></div><button type="button" class="fab-m-link" aria-label="Mascota de Mitchell: toca para ver un mensaje" aria-controls="mascota-globo" aria-expanded="false"><img class="fab-m" src="{BASE}/marca/mascota.png" alt="" aria-hidden="true" width="700" height="700"></button></div>
 <a class="fab" href="{wa('Hola, quiero cotizar.')}" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">{ICONO_WA}<span>Cotizar por WhatsApp</span></a>
 <script src="{BASE}/js/mitchell.js" defer></script>'''
 
