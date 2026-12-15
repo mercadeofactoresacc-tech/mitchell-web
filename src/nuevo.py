@@ -150,7 +150,7 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
         ident = f"© {datetime.date.today().year} {esc(razon)}" + (f" · NIT {esc(nit)}" if nit else "")
         return f'''<footer><div class="wrap"><span>{ident}</span>
 <span>{esc(direccion).replace(chr(10), " · ")}</span><span><a href="{BASE}/contacto/">Contacto</a></span></div></footer>
-<a class="fab" href="{wa('Hola, quiero cotizar.')}" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp">{ICONO_WA}<span>Cotizar por WhatsApp</span></a>
+<a class="fab" href="{wa('Hola, quiero cotizar.')}" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp"><span class="fab-txt">{ICONO_WA}<span>Cotizar por WhatsApp</span></span><img class="fab-m" src="{BASE}/marca/mascota.png" alt="" aria-hidden="true" width="700" height="700"></a>
 <script src="{BASE}/js/mitchell.js" defer></script>'''
 
     def documento(titulo, desc, canonical, cuerpo, solido="0", og=""):
@@ -270,7 +270,7 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
     <a class="btn btn-wa" href="{wa('Hola, quiero cotizar.')}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     <div style="margin-top:1.4rem">{redes()}</div>
   </div>
-  <div class="map-wrap"><img class="mascota-c" src="{BASE}/marca/mascota.png" alt="" aria-hidden="true" width="700" height="700" loading="lazy">{mapa()}</div>
+  <div class="map-wrap">{mapa()}</div>
 </div></section>'''
 
     # ── Ficha de una línea ──
@@ -316,7 +316,6 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
     <p>{esc(ini("textoPortada", f"Más de {anios} años fabricando la identidad de las marcas de ropa, calzado y marroquinería del país. La planta es nuestra, y tú apruebas la muestra antes de producir."))}</p>
     <div class="ctas"><a class="btn btn-red" href="{wa('Hola, quiero cotizar.')}" target="_blank" rel="noopener">Cotizar por WhatsApp</a><a class="btn btn-line" href="#productos">Ver productos</a></div>
     <div class="trust"><div><b>+{esc(str(anios))}</b>años en Bogotá</div><div><b>+10.000</b>marcas atendidas</div><div><b>{len(CAT)}</b>líneas de producto</div></div>
-    <img class="mascota-h" src="{BASE}/marca/mascota.png" alt="" aria-hidden="true" width="700" height="700" loading="lazy">
   </div>
   <div class="collage">
     <figure class="c1">{img_tag("marquillas-para-ropa", 0, 900, lazy=False)}</figure>
