@@ -161,7 +161,7 @@ def render(PANEL, BASE, NOINDEX, SALIDA):
 <link rel="canonical" href="https://manufacturasmitchell.com{canonical}">
 {robots}<meta property="og:title" content="{esc(titulo)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_CO">{og}
-<meta name="theme-color" content="#0A1022">
+<meta name="theme-color" content="#1B1E23">
 <link rel="icon" type="image/png" sizes="32x32" href="{BASE}/marca/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="{BASE}/marca/favicon-16.png">
 <link rel="apple-touch-icon" href="{BASE}/marca/apple-touch-icon.png">
