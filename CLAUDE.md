@@ -31,27 +31,29 @@ Cómo trabajar con él:
 | Cambiar un texto de un producto, una foto, un precio, una pregunta frecuente | **En el panel**, no en el código. Guíalo: `manufacturasmitchell.com/admin`. Si prefiere que lo hagas tú, se puede por código del panel, pero el camino normal es el panel |
 | Agregar un producto nuevo | En el panel. Botón **Crear**. La dirección web se genera sola |
 | Cambiar el logo, el teléfono, el WhatsApp, las redes | En el panel, sección **Empresa** |
-| Cambiar los textos de "Cómo trabajamos" o "Nosotros" | **En el código** — hoy están ahí (ver pendientes al final) |
-| Cambiar colores, tipografía, cómo se ve algo, mover secciones | **En el código**: `src/public/` y `src/home-plantilla.html` |
+| Cambiar el titular de la portada, "Quiénes somos", la historia, la misión, la visión o los valores | **En el panel**, sección "1. Portada, historia y misión" |
+| Cambiar los 5 pasos de "Cómo trabajamos" o los textos de cada categoría | **En el código**: `src/nuevo.py` |
+| Cambiar colores, tipografía, cómo se ve algo, mover secciones | **En el código**: `src/public/css/mitchell.css` (estilos) y `src/nuevo.py` (estructura de las páginas) |
 | "No se ve el cambio" | Casi siempre es el navegador. `Ctrl+Shift+R`. Ver la tabla del final |
 
 ---
 ## Qué es este proyecto
 
 El sitio `https://manufacturasmitchell.com`. No es WordPress ni un constructor visual:
-son **22 páginas HTML que se generan con Python** a partir del contenido que vive en
+son **29 páginas HTML que se generan con Python** a partir del contenido que vive en
 un panel (Sanity). Se publica solo en GitHub Pages.
 
 ```
   Panel (Sanity)  ──►  src/construir.py  ──►  src/dist/  ──►  GitHub Pages
-   el contenido          arma el HTML         22 páginas      el sitio en vivo
+   el contenido          arma el HTML         29 páginas      el sitio en vivo
 ```
 
 | Carpeta | Qué es |
 |---|---|
 | `src/` | El generador del sitio. Python puro, sin dependencias que instalar |
-| `src/public/` | CSS, JavaScript, el logo y el favicon |
-| `src/home-plantilla.html` | La portada. Las demás páginas las arma `generar.py` |
+| `src/nuevo.py` | **El diseño.** Arma TODAS las páginas (portada, categorías, productos, contacto…) con los datos del panel |
+| `src/construir.py` | Orquesta: trae el panel, llama a `nuevo.py`, copia archivos y arma el sitemap |
+| `src/public/` | CSS (`css/mitchell.css`), JavaScript, el logo, el favicon, el fondo (`marca/fondo.svg`) y la mascota (`marca/mascota.png`) |
 | `studio/` | El código del panel de edición |
 | `admin/` | El panel **ya compilado**. Se genera desde `studio/`, no se edita a mano |
 
@@ -98,8 +100,9 @@ Los textos, las fotos, los productos y las preguntas viven en el panel
 (`manufacturasmitchell.com/admin`). Si se escriben a mano en el HTML, **la siguiente
 publicación los borra**, porque el HTML se regenera desde el panel cada vez.
 
-Lo que sí vive en el código: la estructura de la portada, el diseño, los textos de
-las secciones fijas (Cómo trabajamos, Nosotros) y el pie de página.
+Lo que sí vive en el código (`src/nuevo.py`): la estructura de las páginas, el diseño,
+los 5 pasos de "Cómo trabajamos", el texto de cada categoría y los textos de respaldo
+de la portada (se usan si el campo del panel está vacío).
 
 ### 3. No leer el contenido por el CDN
 `generar-desde-panel.py` consulta `api.sanity.io`, **no** `apicdn.sanity.io`. El CDN
@@ -114,7 +117,7 @@ sube una por accidente: **hay que revocarla**, no basta con borrarla del reposit
 ### 5. Reescribir archivos completos, no parchearlos a ciegas
 Los archivos de este proyecto se rompieron dos veces buscando y reemplazando texto
 con anclas imprecisas (un `replace` con cadena vacía insertó código entre cada
-carácter de `generar.py`). Si un cambio toca varias partes de un archivo, **reescribir
+carácter de un archivo del generador). Si un cambio toca varias partes de un archivo, **reescribir
 el archivo entero** y comprobar que el Python sigue siendo válido antes de publicar.
 
 ### 6. Comprobar en vivo, no en el código
@@ -157,10 +160,25 @@ El workflow vigila `src/**`, `admin/**` y `.github/workflows/**`. Un cambio solo
 
 ---
 
+## El diseño actual (aprobado por el dueño, diciembre 2026)
+
+- **Tipografía:** Poppins en títulos, Inter en textos (Google Fonts, se pide en `nuevo.py`).
+- **Colores de la marca:** gris grafito (`--navy`), azul `#1E5AA8` / `#4F93EB`, rojo `#D92B2B`.
+  Están como variables al inicio de `mitchell.css`.
+- **Fondo:** `marca/fondo.svg` (grafito con hexágonos y la M grande), usado en TODAS las secciones.
+- **Mascota:** `marca/mascota.png` (M azul con gorra y tenis). Sale como botón flotante
+  abajo a la izquierda (abre WhatsApp) y en la sección de misión y visión. El botón verde
+  "Cotizar por WhatsApp" va abajo a la derecha.
+- **Logo del encabezado:** "Mitchell" grande arriba y "Marquillas y clisés" pequeño debajo
+  (los textos salen del panel, sección Contacto, logo).
+- Las 6 páginas de categoría (`/clises/`, `/marquillas/`, `/apliques/`, `/calzado/`,
+  `/herrajes/`, `/publicitario/`) agrupan las líneas por el campo **grupo** del panel.
+
 ## Lo que sigue pendiente
 
-- Los textos de **Cómo trabajamos** (los 5 pasos) y **Nosotros** están en el código,
-  no en el panel. El dueño pidió reescribirlos: hay que pasarlos al panel.
-- **Razón social y NIT** están vacíos y el pie los muestra como "por confirmar".
 - Faltan **13 líneas de producto** nuevas, a la espera de fotos.
 - Falta el **carrusel de logos de clientes** — verificar permisos de uso de esas marcas.
+- Los 5 pasos de "Cómo trabajamos" y los textos de las categorías siguen en el código.
+- La respuesta de "cantidad mínima" en preguntas frecuentes todavía dice "(Por confirmar con Mitchell.)".
+- La mascota fue redibujada con una herramienta de imágenes a partir de la versión navideña:
+  si existe el archivo oficial sin gorro, reemplazar `marca/mascota.png`.
